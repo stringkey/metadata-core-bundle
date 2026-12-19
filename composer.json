@@ -3,7 +3,13 @@
     "description": "Metadata core bundle with all functionality that is common to all metadata related bundles",
     "type": "symfony-bundle",
     "license": "MIT",
-    "keywords": ["metadata", "core", "symfony", "bundle", "stringkey"],
+    "keywords": [
+        "metadata",
+        "core",
+        "symfony",
+        "bundle",
+        "stringkey"
+    ],
     "homepage": "https://github.com/stringkey/metadata-core-bundle",
     "autoload": {
         "psr-4": {
@@ -17,17 +23,39 @@
         }
     ],
     "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/stringkey/domain-mapper-bundle"
+        }
+    ],
     "require": {
-        "php": ">=8.1",
+        "php": "~8.4.27 || >=8.5.12",
         "ext-ctype": "*",
-        "ext-xml":  "*",
-        "symfony/config": "^6.4 || ^7.0",
-        "symfony/form": "^6.4 || ^7.0",
-        "symfony/dependency-injection": "^6.4 || ^7.0",
-        "symfony/http-kernel": "^6.4 || ^7.0",
-        "symfony/uid": "^6.4 || ^7.0"
+        "ext-xml": "*",
+        "doctrine/dbal": "^4",
+        "doctrine/doctrine-bundle": "^3.0",
+        "doctrine/orm": "^3.4.1",
+        "doctrine/persistence": "^3.1 || ^4",
+        "psr/log": "^1.0 || ^2.0 || ^3.0",
+        "stringkey/domain-mapper-bundle": "dev-main",
+        "symfony/config": "^7.4 || ^8.0",
+        "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/event-dispatcher-contracts": "^3",
+        "symfony/form": "^7.4 || ^8.0",
+        "symfony/http-foundation": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0",
+        "symfony/routing": "^7.4 || ^8.0",
+        "symfony/uid": "^7.4 || ^8.0"
     },
     "require-dev": {
-        "symfony/phpunit-bridge": "^7.2"
+        "symfony/phpunit-bridge": "^7.4 || ^8.0"
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.27"
+        },
+        "sort-packages": true
     }
 }

@@ -4,6 +4,7 @@ namespace Stringkey\MetadataCoreBundle\Listener;
 
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Doctrine\ORM\Mapping\ClassMetadata;
+use Stringkey\MapperBundle\Entity\Context;
 
 class MetadataTablePrefixListener
 {
@@ -24,15 +25,20 @@ class MetadataTablePrefixListener
     // with the applicable class(es) configured
 
     private const bundles = [
-        'Stringkey\MetadataCoreBundle\Entity',
         'Stringkey\OptionMapperBundle\Entity',
+    ];
+
+    // Entities outside the prefixed namespaces that keep their prefix: the context moved from metadata-core to the
+    // domain mapper, whose other tables are not prefixed.
+    private const entities = [
+        Context::class,
     ];
 
     public function loadClassMetadata(LoadClassMetadataEventArgs $eventArgs): void
     {
         $classMetadata = $eventArgs->getClassMetadata();
 
-        if (!in_array($classMetadata->namespace, self::bundles)) {
+        if (!in_array($classMetadata->namespace, self::bundles) && !in_array($classMetadata->getName(), self::entities)) {
             return;
         }
 
